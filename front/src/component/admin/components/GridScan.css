@@ -1,0 +1,160 @@
+/* ==========================================================================
+   GridScan Component - MarsIA Holographic Grid Effect
+   ========================================================================== */
+
+.gridscan {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, rgba(15, 17, 23, 0.9) 0%, rgba(10, 12, 17, 1) 100%);
+}
+
+.gridscan > canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.gridscan canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gridscan__preview {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 220px;
+  height: 132px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  background: #000;
+  color: #fff;
+  font: 12px/1.2 system-ui, -apple-system, sans-serif;
+  pointer-events: none;
+}
+
+.gridscan__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.gridscan__badge {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+
+/* Overlay Effects */
+.gridscan__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Corner Decorations */
+.gridscan__corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 159, 252, 0.4);
+}
+
+.gridscan__corner--tl {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.gridscan__corner--tr {
+  top: 12px;
+  right: 12px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.gridscan__corner--bl {
+  bottom: 12px;
+  left: 12px;
+  border-right: none;
+  border-top: none;
+}
+
+.gridscan__corner--br {
+  bottom: 12px;
+  right: 12px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Status Indicator */
+.gridscan__status {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 159, 252, 0.3);
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 159, 252, 0.9);
+}
+
+.gridscan__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF9FFC;
+  animation: pulse-status 2s ease-in-out infinite;
+}
+
+@keyframes pulse-status {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(255, 159, 252, 0.8);
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 2px rgba(255, 159, 252, 0.4);
+  }
+}
+
+/* Data Points Animation */
+.gridscan__data-point {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(0, 242, 255, 0.8);
+  border-radius: 50%;
+  animation: float-data 3s ease-in-out infinite;
+}
+
+@keyframes float-data {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}

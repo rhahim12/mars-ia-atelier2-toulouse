@@ -1,0 +1,146 @@
+.chroma-grid {
+  position: relative;
+  width: 100%;
+  height: auto; /* Changé pour s'adapter au contenu */
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr); /* Responsive grid */
+  grid-auto-rows: auto;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+
+  --x: 50%;
+  --y: 50%;
+  --r: 220px;
+}
+
+@media (max-width: 1024px) {
+  .chroma-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .chroma-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chroma-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  background: #0a0a0a; /* Fond de base sombre */
+}
+
+.chroma-card:hover {
+  border-color: var(--card-border);
+  transform: translateY(-5px);
+}
+
+/* Effet spotlight interne à la carte */
+.chroma-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.1), transparent 50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 2;
+}
+
+.chroma-card:hover::before {
+  opacity: 1;
+}
+
+.chroma-img-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Carré parfait pour les photos */
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.chroma-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.chroma-card:hover .chroma-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.chroma-info {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: rgba(0,0,0,0.5);
+}
+
+/* COUCHES DE MASQUAGE (La magie Grayscale -> Couleur) */
+
+.chroma-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  /* État par défaut : Noir et Blanc + Sombre */
+  backdrop-filter: grayscale(1) brightness(0.6); 
+  -webkit-backdrop-filter: grayscale(1) brightness(0.6);
+  background: rgba(0, 0, 0, 0.01);
+
+  /* Le trou dans le masque (la souris) */
+  mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 40%,
+    black 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 40%,
+    black 100%
+  );
+}
+
+.chroma-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  /* État "éteint" : Grayscale total */
+  backdrop-filter: grayscale(1) brightness(0.6);
+  -webkit-backdrop-filter: grayscale(1) brightness(0.6);
+  
+  /* Masque inversé pour cacher la grille quand la souris part */
+  mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    transparent 0%,
+    black 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    transparent 0%,
+    black 100%
+  );
+
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}

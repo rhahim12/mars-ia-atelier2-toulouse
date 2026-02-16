@@ -1,0 +1,120 @@
+/* --- Carte évaluation (bloc du bas) --- */
+.rating-card{
+  margin: 28px auto 0;
+  width: min(920px, 92vw);
+  background: #f3f4f6;
+  border-radius: 22px;
+  padding: 22px 26px;
+}
+
+.rating-title{
+  margin: 0 0 12px;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+}
+
+.rating-meta{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rating-country{
+  color: #2b6cb0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.rating-score{
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #111;
+}
+
+.rating-score-number{
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rating-score-max{
+  font-size: 22px;
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+.rating-labels{
+  margin-top: 10px;
+  text-align: left;
+}
+
+.rating-small-title{
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.rating-criteria{
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* slider */
+.rating-slider{
+  margin-top: 14px;
+}
+
+.rating-range{
+  width: 100%;
+  accent-color: #2b6cb0;
+}
+
+.rating-scale{
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* boutons */
+.rating-actions{
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.btn{
+  border: none;
+  border-radius: 12px;
+  padding: 16px 22px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  min-width: 190px;
+  line-height: 1.05;
+}
+
+.btn-primary{
+  background: #2b6cb0;
+  color: #fff;
+}
+
+.btn-dark{
+  background: #1f1f1f;
+  color: #fff;
+}
+
+.btn:hover{ transform: translateY(-1px); }
+.btn:active{ transform: translateY(0px); }
+
+@media (max-width: 600px){
+  .rating-title{ font-size: 26px; }
+  .rating-score-number{ font-size: 48px; }
+  .btn{ min-width: 150px; }
+}

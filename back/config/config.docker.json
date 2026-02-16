@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "user",
+    "password": "user",
+    "database": "marsai",
+    "host": "db",
+    "dialect": "mariadb"
+  },
+  "test": {
+    "username": "user",
+    "password": "user",
+    "database": "marsai_test",
+    "host": "db",
+    "dialect": "mariadb"
+  },
+  "production": {
+    "username": "user",
+    "password": "user",
+    "database": "marsai_prod",
+    "host": "db",
+    "dialect": "mariadb"
+  }
+}

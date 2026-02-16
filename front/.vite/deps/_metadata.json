@@ -1,0 +1,103 @@
+{
+  "hash": "52a6e973",
+  "configHash": "e589e835",
+  "lockfileHash": "ea1c6d75",
+  "browserHash": "cd3c6040",
+  "optimized": {
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "781fa998",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "90c4e8ce",
+      "needsInterop": true
+    },
+    "react-router": {
+      "src": "../../node_modules/react-router/dist/development/index.mjs",
+      "file": "react-router.js",
+      "fileHash": "e5c0ca07",
+      "needsInterop": false
+    },
+    "lucide-react": {
+      "src": "../../node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "22878cad",
+      "needsInterop": false
+    },
+    "react-player": {
+      "src": "../../node_modules/react-player/dist/index.js",
+      "file": "react-player.js",
+      "fileHash": "ea04f8eb",
+      "needsInterop": false
+    },
+    "react-hook-form": {
+      "src": "../../node_modules/react-hook-form/dist/index.esm.mjs",
+      "file": "react-hook-form.js",
+      "fileHash": "bf15d2b6",
+      "needsInterop": false
+    },
+    "three": {
+      "src": "../../node_modules/three/build/three.module.js",
+      "file": "three.js",
+      "fileHash": "3a63c231",
+      "needsInterop": false
+    },
+    "framer-motion": {
+      "src": "../../node_modules/framer-motion/dist/es/index.mjs",
+      "file": "framer-motion.js",
+      "fileHash": "af543f26",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "react-K7ZWO5TT": {
+      "file": "react-K7ZWO5TT.js"
+    },
+    "react-LM6A7ZH3": {
+      "file": "react-LM6A7ZH3.js"
+    },
+    "Preview-JT2GH26A": {
+      "file": "Preview-JT2GH26A.js"
+    },
+    "react-UUJKGTXO": {
+      "file": "react-UUJKGTXO.js"
+    },
+    "dash.all.min-JLD6XN4X": {
+      "file": "dash__all__min-JLD6XN4X.js"
+    },
+    "react-AGJIQRJK": {
+      "file": "react-AGJIQRJK.js"
+    },
+    "dist-IR62JZD4": {
+      "file": "dist-IR62JZD4.js"
+    },
+    "chunk-5I6XVPFY": {
+      "file": "chunk-5I6XVPFY.js"
+    },
+    "chunk-KDBT44AS": {
+      "file": "chunk-KDBT44AS.js"
+    },
+    "react-NCFYN4RY": {
+      "file": "react-NCFYN4RY.js"
+    },
+    "react-VUWAM2GV": {
+      "file": "react-VUWAM2GV.js"
+    },
+    "react-UGDDXWWC": {
+      "file": "react-UGDDXWWC.js"
+    },
+    "react-IMVOS2YK": {
+      "file": "react-IMVOS2YK.js"
+    },
+    "chunk-ONT6FF7Q": {
+      "file": "chunk-ONT6FF7Q.js"
+    },
+    "chunk-B4Q33VKO": {
+      "file": "chunk-B4Q33VKO.js"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: marsai_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: marsai
+      MARIADB_USER: user
+      MARIADB_PASSWORD: user
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$${MARIADB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  adminer:
+    image: adminer:latest
+    container_name: marsai_adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  api:
+    build: .
+    container_name: marsai_api
+    restart: unless-stopped
+    working_dir: /app/back
+    environment:
+      DB_HOST: db
+      DB_NAME: marsai
+      DB_USER: user
+      DB_PASSWORD: user
+      NODE_ENV: development
+      NPM_CONFIG_PRODUCTION: "false"
+      PORT: 3000
+      YOUTUBE_API_KEY: "${YOUTUBE_API_KEY:-}"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      YOUTUBE_CLIENT_ID: "${YOUTUBE_CLIENT_ID:-}"
+      YOUTUBE_CLIENT_SECRET: "${YOUTUBE_CLIENT_SECRET:-}"
+      YOUTUBE_REFRESH_TOKEN: "${YOUTUBE_REFRESH_TOKEN:-}"
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./back:/app/back
+      - /app/back/node_modules
+    command: sh -c "npm install --include=dev && npm run db:migrate:docker && npm run db:seed:all:docker && npm run dev"
+
+  front:
+    image: node:20-alpine
+    container_name: marsai_front
+    working_dir: /app/front
+    restart: unless-stopped
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      NPM_CONFIG_PRODUCTION: "false"
+      BERGAMOT_URL: "http://bergamot:8080"
+      VITE_API_TARGET: "http://api:3000"
+      VITE_GOOGLE_CLIENT_ID: "${VITE_GOOGLE_CLIENT_ID:-}"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./front:/app/front
+      - /app/front/node_modules
+    depends_on:
+      - bergamot
+    command: sh -c "npm install --include=dev && npm run i18n:extract && npm run i18n:translate && npm run host"
+
+  bergamot:
+    image: mozilla/translation-service:latest
+    container_name: marsai_bergamot
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      NUM_WORKERS: 1
+    volumes:
+      - ./bergamot-models:/models
+    ports:
+      - "8082:8080"
+
+volumes:
+  db_data:
